@@ -1,0 +1,133 @@
+<!DOCTYPE html>
+<html lang="en" data-theme="light">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Aviator Simulator - Dashboard</title>
+    <link rel="stylesheet" href="style.css">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+</head>
+<body class="dashboard-body">
+    <nav class="navbar">
+        <div class="nav-brand">
+            <span class="logo-icon">✈️</span>
+            AVIATOR <span class="text-primary">SIMULATOR</span>
+        </div>
+        <div class="nav-links" id="navLinks">
+            <button class="nav-item active" data-target="game-section">Game</button>
+            <button class="nav-item" data-target="profile-section">Profile</button>
+            <button class="nav-item" data-target="history-section">History</button>
+            <button class="nav-item" data-target="rules-section">Rules</button>
+        </div>
+        <div class="nav-actions">
+            <button id="themeToggle" class="btn btn-icon">☀</button>
+            <button id="logoutBtn" class="btn btn-outline btn-sm">Logout</button>
+        </div>
+    </nav>
+
+    <main class="container">
+        <!-- Game Section -->
+        <section id="game-section" class="tab-content active">
+            <div class="dashboard-header">
+                <h2>Welcome, <span id="displayUserName">Player</span></h2>
+                <div class="balance-display">
+                    <span class="balance-label">Balance</span>
+                    <span class="balance-amount">₹<span id="displayBalance">1000.00</span></span>
+                </div>
+            </div>
+
+            <div class="game-container glass-card">
+                <div class="game-area" id="gameArea">
+                    <div class="multiplier-display" id="multiplierDisplay">1.00x</div>
+                    <div class="game-status" id="gameStatus">Waiting to start...</div>
+                    <!-- Fictional plane visual -->
+                    <div class="plane-visual" id="planeVisual">✈️</div>
+                </div>
+                
+                <div class="controls-area">
+                    <div class="bet-input-group">
+                        <label for="betAmount">Bet Amount (₹)</label>
+                        <input type="number" id="betAmount" min="10" max="1000" value="100" step="10">
+                    </div>
+                    <div class="action-buttons">
+                        <button id="startBtn" class="btn btn-primary btn-large">Start Game</button>
+                        <button id="cashoutBtn" class="btn btn-success btn-large" disabled>Cash Out</button>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- Profile Section -->
+        <section id="profile-section" class="tab-content glass-card">
+            <h2>Player Profile</h2>
+            <div class="profile-grid">
+                <div class="stat-card">
+                    <h3>Name</h3>
+                    <p id="profileName">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Phone</h3>
+                    <p id="profilePhone">-</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Current Balance</h3>
+                    <p class="text-primary font-bold">₹<span id="profileBalance">0</span></p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Games</h3>
+                    <p id="profileTotalGames">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Wins</h3>
+                    <p id="profileTotalWins" class="text-success">0</p>
+                </div>
+                <div class="stat-card">
+                    <h3>Total Losses</h3>
+                    <p id="profileTotalLosses" class="text-danger">0</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- History Section -->
+        <section id="history-section" class="tab-content glass-card">
+            <h2>Game History</h2>
+            <div class="table-responsive">
+                <table class="history-table">
+                    <thead>
+                        <tr>
+                            <th>Round</th>
+                            <th>Bet</th>
+                            <th>Crash</th>
+                            <th>Result</th>
+                            <th>Profit/Loss</th>
+                        </tr>
+                    </thead>
+                    <tbody id="historyTableBody">
+                        <!-- History rows will be injected here -->
+                    </tbody>
+                </table>
+            </div>
+            <div id="emptyHistoryMsg" class="text-center text-muted" style="padding: 20px;">No games played yet.</div>
+        </section>
+
+        <!-- Rules Section -->
+        <section id="rules-section" class="tab-content glass-card">
+            <h2>How to Play</h2>
+            <div class="rules-content">
+                <ol>
+                    <li>Enter a virtual bet in the input field.</li>
+                    <li>Click <strong>Start Game</strong> to begin the simulated round.</li>
+                    <li>Watch the multiplier increase.</li>
+                    <li>Click <strong>Cash Out</strong> before the simulated crash to win.</li>
+                    <li>Your virtual profit/loss is calculated automatically based on the multiplier when you cashed out.</li>
+                </ol>
+                <div class="alert alert-warning" style="margin-top: 20px;">
+                    <strong>Important:</strong> This website uses virtual demo money only. It has no real-money betting or withdrawal functionality. It is a simulated demo for educational purposes.
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <script src="script.js"></script>
+</body>
+</html>
