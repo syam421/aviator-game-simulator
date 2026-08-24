@@ -19,11 +19,11 @@ document.addEventListener('DOMContentLoaded', () => {
     // Determine which page we are on
     const path = window.location.pathname;
     
-    if (path.includes('login.html')) {
+    if (path.includes('login')) {
         setupLogin();
-    } else if (path.includes('signup.html')) {
+    } else if (path.includes('signup')) {
         setupSignup();
-    } else if (path.includes('game.html')) {
+    } else if (path.includes('game')) {
         checkAuth(); // Protect game page
         setupGameDashboard();
     }
