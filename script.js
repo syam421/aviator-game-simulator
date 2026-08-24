@@ -55,19 +55,41 @@ function setTheme(theme) {
 }
 
 // --- Auth Logic ---
+function normalizePhone(raw) {
+    let digits = raw.replace(/\D/g, '');
+    if (digits.length === 12 && digits.startsWith('91')) {
+        digits = digits.slice(2);
+    } else if (digits.length === 11 && digits.startsWith('0')) {
+        digits = digits.slice(1);
+    }
+    return digits;
+}
+
 function setupLogin() {
     const form = document.getElementById('loginForm');
     const errorMsg = document.getElementById('loginError');
-    
+
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const phone = document.getElementById('loginPhone').value.trim();
+        errorMsg.textContent = '';
+
         const name = document.getElementById('loginName').value.trim();
-        
+        const phone = normalizePhone(document.getElementById('loginPhone').value);
+
+        if (!name) {
+            errorMsg.textContent = 'Please enter your name.';
+            return;
+        }
+        if (phone.length !== 10) {
+            errorMsg.textContent = 'Please enter a valid 10-digit phone number.';
+            return;
+        }
+
         // Retrieve user from local storage
         const users = JSON.parse(localStorage.getItem('aviator_users') || '{}');
-        
-        if (users[phone] && users[phone].name === name) {
+        const storedUser = users[phone];
+
+        if (storedUser && storedUser.name.toLowerCase() === name.toLowerCase()) {
             // Login successful
             localStorage.setItem('aviator_currentUser', phone);
             window.location.href = 'game.html';
@@ -80,19 +102,30 @@ function setupLogin() {
 function setupSignup() {
     const form = document.getElementById('signupForm');
     const errorMsg = document.getElementById('signupError');
-    
+
     form.addEventListener('submit', (e) => {
         e.preventDefault();
-        const phone = document.getElementById('signupPhone').value.trim();
+        errorMsg.textContent = '';
+
         const name = document.getElementById('signupName').value.trim();
-        
+        const phone = normalizePhone(document.getElementById('signupPhone').value);
+
+        if (!name) {
+            errorMsg.textContent = 'Please enter your name.';
+            return;
+        }
+        if (phone.length !== 10) {
+            errorMsg.textContent = 'Please enter a valid 10-digit phone number.';
+            return;
+        }
+
         const users = JSON.parse(localStorage.getItem('aviator_users') || '{}');
-        
+
         if (users[phone]) {
             errorMsg.textContent = 'Account already exists with this phone number. Please login.';
             return;
         }
-        
+
         // Create new user profile with demo balance
         users[phone] = {
             name: name,
@@ -103,10 +136,10 @@ function setupSignup() {
             totalLosses: 0,
             history: []
         };
-        
+
         localStorage.setItem('aviator_users', JSON.stringify(users));
         localStorage.setItem('aviator_currentUser', phone);
-        
+
         // Redirect to game
         window.location.href = 'game.html';
     });
